@@ -15,6 +15,9 @@ float   VT_FREQ = 10000000;
 float   VT_T = 0.0000001;
 float   TARGET_STEER = 0.7;  
 float   VIDEO_LINE_TIME   = 0.000064;
+float   SERVO_CENTER = 145.0;
+float   SERVO_LEFT = 100.0;
+float   SERVO_RIGHT = 190.0;
 
 
 // SPEED PID METRICS & CONSTANTS
@@ -22,12 +25,13 @@ float   MotorPWMOut;
 
 // STEER PID METRICS & CONSTANTS
 float   currentSteer = 0.7;		// Dummy value for initial steer
-float   Kpd = 85.0;
-float   Kid = 0.5;
-float   Kdd = 40.0;
+float   Kpd = 75.0;
+float   Kid = 0.45;
+float   Kdd = 37.5;
 float   dSteerLastError;
 float   iSteerError;
 float   SteerPWMOut;            // Duty cycle for servo to drive car straight
+float   priorPWM;
 
 
 // RUN METRICS
@@ -35,6 +39,7 @@ int     lineISRTrig = 0;
 int     blackSamples = 0;
 float   blackAvg = 0;
 float   lineStart = 65535;
+float   slowFlag = 0;
 
 
 /* VIDEO CAMERA ISR
@@ -79,11 +84,17 @@ uint8 updateSteering() {
     // Derivative err calculation
     dControl = Kdd * (dSteerLastError - error);
     dSteerLastError = error;
-    
+
     // PID to drive PWM
     newPWM = SteerPWMOut - (pControl + iControl + dControl);
-    if (newPWM < 100) { newPWM = 100; }
-    else if (newPWM > 190) { newPWM = 190; }
+    if (newPWM <= SERVO_LEFT) { newPWM = SERVO_LEFT + 1; }
+    else if (newPWM >= SERVO_RIGHT) { newPWM = SERVO_RIGHT - 1; }
+
+    priorPWM = newPWM;
+    
+    char str[16];
+    sprintf(str, "%f\t%f\t%f\n\r", pControl, dControl, newPWM);
+    UART_PutString(str);
     
     return newPWM;
 }
@@ -99,7 +110,7 @@ CY_ISR(steer_isr) {
     // Adjust speed
     float steerDiff = 145 - nPWM;
     if (steerDiff < 0) { steerDiff = steerDiff * -1; }
-    float adjust = 25 * (steerDiff / 45);
+    float adjust = 28 * (steerDiff / 45);
     MotorPWM_WriteCompare(MotorPWMOut - adjust);
     SteerPWM_WriteCompare(nPWM);
 }
@@ -115,6 +126,7 @@ int main(void)
     
     MotorPWM_Start();
     MotorPWMOut = 48;
+    priorPWM = MotorPWMOut;
     MotorPWM_WriteCompare(MotorPWMOut);
     
     // Navigation Control
@@ -131,10 +143,10 @@ int main(void)
     // Initialize Navigation PID variables
     iSteerError = 0.0;
     dSteerLastError = 0.0;
-    SteerPWMOut = 145;
+    SteerPWMOut = SERVO_CENTER;
     SteerPWM_WriteCompare(SteerPWMOut);
 
     
-    for(;;) {}
+    for(;;) { }
 }
 
