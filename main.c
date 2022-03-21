@@ -22,9 +22,9 @@ float   MotorPWMOut;
 
 // STEER PID METRICS & CONSTANTS
 float   currentSteer = 0.7;		// Dummy value for initial steer
-float   Kpd = 90.0;
-float   Kid = 0.0;
-float   Kdd = 37.5;
+float   Kpd = 85.0;
+float   Kid = 0.5;
+float   Kdd = 40.0;
 float   dSteerLastError;
 float   iSteerError;
 float   SteerPWMOut;            // Duty cycle for servo to drive car straight
@@ -45,13 +45,15 @@ CY_ISR(line_isr) {
     lineISRTrig++;
     if (lineISRTrig == 10 || lineISRTrig == 55) {
         // Get rising and falling edges for this line and black tape
-        blackAvg += (VideoTimer_ReadCapture() / 2.0); // Falling edge
+
+        blackAvg += VideoTimer_ReadCapture() / 2.0; // Falling edge
         blackSamples++;
     }
     if (blackSamples == 2) {
         float blackTime  = (float)(lineStart - blackAvg) * VT_T;
-        currentSteer = blackTime / VIDEO_LINE_TIME; 
+        currentSteer = blackTime / VIDEO_LINE_TIME;
     }
+    
     VideoTimer_ReadStatusRegister();
 }
 
@@ -97,7 +99,7 @@ CY_ISR(steer_isr) {
     // Adjust speed
     float steerDiff = 145 - nPWM;
     if (steerDiff < 0) { steerDiff = steerDiff * -1; }
-    float adjust = 30 * (steerDiff / 45);
+    float adjust = 25 * (steerDiff / 45);
     MotorPWM_WriteCompare(MotorPWMOut - adjust);
     SteerPWM_WriteCompare(nPWM);
 }
