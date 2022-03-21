@@ -15,9 +15,9 @@ Little integral control: doesn't switch tracks at intersections, but slows down 
 
 | (Kp, Ki, Kd) | Notes |
 | :----------- | :---- |
-| (85, 0, 40) | Good, drives quickly, but also switches tracks at intersections and swerves a <br />little on straight portions of track. |
+| (85, 0, 40) | Good, drives quickly, but also switches tracks at intersections and swerves a little on <br />straight portions of track. |
 | (85, 1, 40) | Better at intersections, but too slow around turns. |
-| (85, 0.5, 40) | Better than Ki = 1, but sometimes loses the track and doesn't have the same <br />consistency at intersections. |
+| (85, 0.5, 40) | Better than Ki = 1, but sometimes loses the track and doesn't have the same consistency <br />at intersections. |
 
 ## Staying on one track
 Don't throw away any line reads: no way to guarantee you only throw away the necessary ones.
