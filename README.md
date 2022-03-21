@@ -1,7 +1,13 @@
 # NAVIGATION
-## PD Parameters
+Lab notes on experimentation for navigation control.
+
+## PID Parameters
 No derivative control: Loses the line a lot, takes turns too wide or not well.
 High derivative control: swerves too much on straight lines, careens to switch tracks.
+
+No integral control: sometimes switches tracks at intersections.
+Little integral control: doesn't switch tracks at intersections, but slows down too much at turning points in track.
+
 
 ## Staying on one track
 Don't throw away any line reads--no way to guarantee you only throw away the necessary ones.
