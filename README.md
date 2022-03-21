@@ -30,3 +30,7 @@ Maybe only turn on integral control when derivative term is high --> adjust inte
 If the derivative term is large, that indicates that some major change has occurred on the track; the last error was reasonably small, and this new error is very large by comparison.
 * This corresponds to the car following the track well, and then seeing an intersection and thinking it has a large error in position.
 * In reality, it is still following the track well, and does not need to respond proportionally to this change in error. In fact, it should probably ignore this error altogether.
+
+**Attempt 1**\
+<code>if (dControl < 10.0 || dControl > -10.0) { iControl = 0; }</code>\
+*10.0 threshold selected arbitrarily, needs testing*
