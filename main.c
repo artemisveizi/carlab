@@ -13,7 +13,7 @@ uint16 hallTimes[2]; // Store the last 2 hall sensor activation times
 // PHYSICAL CONSTANTS
 float   VT_FREQ = 10000000;
 float   VT_T = 0.0000001;
-float   TARGET_STEER = 0.7;  
+float   TARGET_STEER = 0.75;  
 float   VIDEO_LINE_TIME   = 0.000064;
 float   SERVO_CENTER = 145.0;
 float   SERVO_LEFT = 100.0;
@@ -24,10 +24,10 @@ float   SERVO_RIGHT = 190.0;
 float   MotorPWMOut;
 
 // STEER PID METRICS & CONSTANTS
-float   currentSteer = 0.7;		// Dummy value for initial steer
-float   Kpd = 75.0;
-float   Kid = 0.45;
-float   Kdd = 37.5;
+float   currentSteer = 0.75;		// Dummy value for initial steer
+float   Kpd = 67.5;
+float   Kid = 1.45;
+float   Kdd = 27.0;
 float   dSteerLastError;
 float   iSteerError;
 float   SteerPWMOut;            // Duty cycle for servo to drive car straight
@@ -48,7 +48,7 @@ float   slowFlag = 0;
 
 CY_ISR(line_isr) {
     lineISRTrig++;
-    if (lineISRTrig == 10 || lineISRTrig == 55) {
+    if (lineISRTrig == 10 || lineISRTrig == 60) {
         // Get rising and falling edges for this line and black tape
 
         blackAvg += VideoTimer_ReadCapture() / 2.0; // Falling edge
@@ -87,8 +87,8 @@ uint8 updateSteering() {
 
     // PID to drive PWM
     newPWM = SteerPWMOut - (pControl + iControl + dControl);
-    if (newPWM <= SERVO_LEFT) { newPWM = SERVO_LEFT + 1; }
-    else if (newPWM >= SERVO_RIGHT) { newPWM = SERVO_RIGHT - 1; }
+    if (newPWM < SERVO_LEFT) { newPWM = SERVO_LEFT; }
+    else if (newPWM > SERVO_RIGHT) { newPWM = SERVO_RIGHT; }
 
     priorPWM = newPWM;
     
@@ -110,7 +110,7 @@ CY_ISR(steer_isr) {
     // Adjust speed
     float steerDiff = 145 - nPWM;
     if (steerDiff < 0) { steerDiff = steerDiff * -1; }
-    float adjust = 28 * (steerDiff / 45);
+    float adjust = 48 * (steerDiff / 45);
     MotorPWM_WriteCompare(MotorPWMOut - adjust);
     SteerPWM_WriteCompare(nPWM);
 }
@@ -125,7 +125,7 @@ int main(void)
 	UART_Start();
     
     MotorPWM_Start();
-    MotorPWMOut = 48;
+    MotorPWMOut = 50;
     priorPWM = MotorPWMOut;
     MotorPWM_WriteCompare(MotorPWMOut);
     
