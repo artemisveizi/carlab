@@ -1,6 +1,11 @@
 # NAVIGATION
 Lab notes on experimentation for navigation control.
 
+## Line Selection
+We look at the 10th and 55th lines to be read by the camera on each frame. Because this camera does and interlaced read, these are roughly near the top and middle of the frame. Because our camera is mounted upside down, this corresponds to the real-world bottom and middle of the camera's field of view (from our perspective). We have angled the camera relatively high to account for this line selection, and so that the camera will begin to adjust relatively early to the line so it doesn't lose the track due to turning too late.
+
+A major reason why we angled it upwards is that our servo only turns from -45&deg; to 45&deg;. As a result, we need to start and complete the turns relatively early to stay on track. With a wider angle adjustment on the servo, this would not be as necessary since the car's position could be adjusted more drastically. 
+
 ## PID Parameters
 No derivative control: Loses the line a lot, takes turns too wide or not well.
 High derivative control: swerves too much on straight lines, careens to switch tracks.
