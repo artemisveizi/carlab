@@ -47,3 +47,4 @@ Things to try:
 * Less proportional control
 
   WORKING PARAMS: (65.0, 1.45, 25.0), 26, 45
+    23, 43
