@@ -32,9 +32,15 @@ If the derivative term is large, that indicates that some major change has occur
 * In reality, it is still following the track well, and does not need to respond proportionally to this change in error. In fact, it should probably ignore this error altogether.
 
 **Attempt 1**\
+Don't use integral control if derivative control is reasonable.
 <code>if (dControl < 10.0 || dControl > -10.0) { iControl = 0; }</code>\
 *10.0 threshold selected arbitrarily, needs testing*
-
+  
+Selecting a reasonable threshold still fails; just leave iControl as is. It seems like the problem is that too much error is accumulated in the integral term.
+  
+**Attempt 2**\
+Use consistent integral control, but reset the integral of the error if it gets too large (reset to zero or hold at a certain threshold).
+  
 Things to try:
 * No derivative control
 * Slow down
