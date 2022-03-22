@@ -34,3 +34,8 @@ If the derivative term is large, that indicates that some major change has occur
 **Attempt 1**\
 <code>if (dControl < 10.0 || dControl > -10.0) { iControl = 0; }</code>\
 *10.0 threshold selected arbitrarily, needs testing*
+
+Things to try:
+* No derivative control
+* Slow down
+* Less proportional control
