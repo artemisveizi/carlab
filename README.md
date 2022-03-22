@@ -45,3 +45,5 @@ Things to try:
 * No derivative control
 * Slow down
 * Less proportional control
+
+  WORKING PARAMS: (65.0, 1.45, 25.0), 26, 45
